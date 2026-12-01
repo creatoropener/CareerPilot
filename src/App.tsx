@@ -23,6 +23,8 @@ import type { SavedSearch, SearchSnapshot } from './lib/savedSearches';
 import { sanitizeLetters, saveLetter } from './lib/coverLetter';
 import type { GeneratedLetter, LetterRequest, LetterStore } from './lib/coverLetter';
 import { CompanyFollow } from './components/CompanyFollow';
+import { SiteFooter } from './components/SiteFooter';
+import { SiteHeader } from './components/SiteHeader';
 import { CoverLetterDialog } from './components/CoverLetterDialog';
 import { SavedSearches } from './components/SavedSearches';
 import { LocationPicker } from './components/LocationPicker';
@@ -718,21 +720,18 @@ function App() {
 
   return (
     <div className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="#top" aria-label="CareerPilot home">
-          <span className="brand-mark"><Target size={21} strokeWidth={2.4} /></span>
-          <span>Career<span className="brand-accent">Pilot</span><small>JOB RADAR</small></span>
-        </a>
-        <nav className="main-nav" aria-label="Main navigation">
+      <SiteHeader
+        mainId="top"
+        nav={<>
           <button className={tab === 'radar' ? 'nav-item active' : 'nav-item'} onClick={() => setTab('radar')}><Search size={16} /> Find jobs</button>
           <button className={tab === 'saved' ? 'nav-item active' : 'nav-item'} onClick={() => setTab('saved')}><Bookmark size={16} /> Saved jobs <span className="nav-count">{savedJobs.length}</span>{dueCount > 0 && <span className="nav-due" title={`${dueCount} follow-up${dueCount === 1 ? '' : 's'} due`} aria-label={`${dueCount} follow-ups due`}>{dueCount}</span>}</button>
-        </nav>
-        <div className="topbar-right">
+        </>}
+        actions={<>
           <span className="privacy-indicator"><ShieldCheck size={15} /> Local-first</span>
           <button className="icon-button" title="Export backup" aria-label="Export backup" onClick={exportBackup}><FileDown size={18} /></button>
           <button className="avatar" title="Career profile" onClick={() => { setShowProfileForm(true); setTab('radar'); }}>CP</button>
-        </div>
-      </header>
+        </>}
+      />
 
       <main id="top" className="page-wrap">
         <section className="welcome-row">
@@ -859,8 +858,8 @@ function App() {
           </section>
         </div>
 
-        <footer className="footer"><span>© 2026 CareerPilot · Job Radar MVP</span><span><ShieldCheck size={14} /> Local-first by design</span><span>Built for clearer career decisions.</span></footer>
       </main>
+      <SiteFooter />
 
       {showManualForm && <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowManualForm(false); }}><section className="modal" role="dialog" aria-modal="true" aria-labelledby="manual-modal-title"><div className="modal-heading"><div><span className="eyebrow">SAVE AN OPPORTUNITY</span><h2 id="manual-modal-title">Add a job URL</h2><p>Save a listing from any portal or company career page.</p></div><button className="icon-button" onClick={() => setShowManualForm(false)} aria-label="Close dialog"><X size={19} /></button></div><div className="modal-fields">
         <label className="field"><span className="field-label">Job title *</span><input value={manualTitle} onChange={(event) => setManualTitle(event.target.value)} placeholder="e.g. Supply Chain Manager" /></label>
